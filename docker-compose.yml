@@ -1,0 +1,23 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: glentech
+      POSTGRES_PASSWORD: glentech
+      POSTGRES_DB: glentech
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  backend:
+    image: node:22
+    working_dir: /app
+    volumes: ["./backend:/app"]
+    command: sh -c "npm install && npm run dev"
+    environment:
+      SCENA_API_BASE_URL: https://app.scena.eu.cc
+      DATABASE_URL: postgresql://glentech:glentech@db:5432/glentech
+      API_KEY_PEPPER: ${API_KEY_PEPPER:-dev-pepper}
+    ports: ["8000:8000"]
+    depends_on: [db]
+volumes:
+  pgdata:
