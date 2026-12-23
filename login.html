@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — GlenTech Movies API</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" class="brand">GlenTech <span>Movies API</span></a>
+      <nav><a href="/register.html">Register</a></nav>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="container narrow">
+      <h1>Developer Login</h1>
+      <form id="login-form" class="form">
+        <label>Email <input type="email" name="email" required autocomplete="email" /></label>
+        <label>Password <input type="password" name="password" required autocomplete="current-password" /></label>
+        <button type="submit" class="btn btn-primary">Login</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+      <p class="muted">No account? <a href="/register.html">Register here</a>.</p>
+    </div>
+  </main>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>
