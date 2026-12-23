@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — GlenTech Movies API</title>
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" class="brand">GlenTech <span>Movies API</span></a>
+      <nav>
+        <a href="/documentation.html">Documentation</a>
+        <a href="#" id="logout-link">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard container">
+    <h1>Developer Dashboard</h1>
+    <p id="user-greeting" class="muted"></p>
+
+    <section class="stats-grid">
+      <div class="stat-card"><span id="stat-total">0</span><small>Total Requests</small></div>
+      <div class="stat-card"><span id="stat-today">0</span><small>Requests Today</small></div>
+      <div class="stat-card"><span id="stat-success">0</span><small>Successful</small></div>
+      <div class="stat-card"><span id="stat-failed">0</span><small>Failed</small></div>
+    </section>
+
+    <section class="panel">
+      <h2>API Keys</h2>
+      <div id="api-keys"></div>
+      <form id="create-key-form" class="inline-form">
+        <input type="text" name="name" placeholder="Key name" maxlength="100" />
+        <button type="submit" class="btn btn-primary">Create Key</button>
+      </form>
+      <p id="new-key-display" class="key-display"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Recent Activity</h2>
+      <table id="recent-activity">
+        <thead>
+          <tr><th>Endpoint</th><th>Method</th><th>Status</th><th>Time (ms)</th><th>When</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
